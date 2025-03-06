@@ -559,6 +559,20 @@ class Work:
         return author_list
 
     @cached_property
+    def workskin(self):
+        """Returns the CSS code for this work's workskin
+
+        Returns:
+            str: CSS code for the workskin. Empty string if no workskin.
+        """
+        allStyles = self._soup.find_all("style", {"type": "text/css"})
+        if len(allStyles) != 0:
+            text = str(allStyles[-1].decode_contents())
+            if text.find("#workskin") != -1:
+                return text
+        return ""
+
+    @cached_property
     def nchapters(self):
         """Returns the number of chapters of this work
 
